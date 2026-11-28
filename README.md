@@ -121,6 +121,29 @@ PY
 
 Keep both terminals open while the bot runs. Do not expose or forward port 8081 through your router. Switching the bot between cloud and local Bot API servers requires logging out from the server it currently uses first.
 
+#### Wanna Restart Bot?
+
+Close both terminals. & again open 2 terminals.
+Pest this command on first one.(U need to give ur TG API & Hash again)
+
+```bash
+read -rp "Telegram API ID: " TELEGRAM_API_ID
+read -rsp "Telegram API hash: " TELEGRAM_API_HASH
+echo
+export TELEGRAM_API_ID TELEGRAM_API_HASH
+mkdir -p ~/telegram-bot-api-data
+cd ~/telegram-bot-api-data
+~/.local/bin/telegram-bot-api --local --http-port=8081
+```
+
+& This one on second one.
+
+```bash
+cd ~/tg_bot
+./.venv/bin/python bot.py
+```
+
+
 ## ZIP package
 
 The repository also includes `tg_bot.zip`, containing the bot, setup script, requirements, example configuration, and this README. The archive does not include `.env` or `.venv`.
